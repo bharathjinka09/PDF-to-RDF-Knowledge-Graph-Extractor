@@ -1,0 +1,59 @@
+@prefix ex: <http://example.org/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass ex:Person ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Every ex:Person must have an rdfs:label string." ;
+    ] ;
+    sh:property [
+        sh:path ex:worksFor ;
+        sh:class ex:Organization ;
+        sh:message "ex:worksFor must point to an instance of ex:Organization." ;
+    ] ;
+    sh:property [
+        sh:path ex:contributesTo ;
+        sh:class ex:Project ;
+        sh:message "ex:contributesTo must point to an instance of ex:Project." ;
+    ] .
+
+ex:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass ex:Organization ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Every ex:Organization must have an rdfs:label string." ;
+    ] .
+
+ex:ProjectShape
+    a sh:NodeShape ;
+    sh:targetClass ex:Project ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Every ex:Project must have an rdfs:label string." ;
+    ] ;
+    sh:property [
+        sh:path ex:usesTechnology ;
+        sh:class ex:Technology ;
+        sh:message "ex:usesTechnology must point to an instance of ex:Technology." ;
+    ] .
+
+ex:TechnologyShape
+    a sh:NodeShape ;
+    sh:targetClass ex:Technology ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Every ex:Technology must have an rdfs:label string." ;
+    ] .

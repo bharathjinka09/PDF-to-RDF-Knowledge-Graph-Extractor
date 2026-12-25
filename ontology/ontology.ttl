@@ -1,0 +1,23 @@
+@prefix ex: <http://example.org/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+ex:Person a owl:Class .
+ex:Organization a owl:Class .
+ex:Project a owl:Class .
+ex:Technology a owl:Class .
+
+ex:worksFor a owl:ObjectProperty ;
+    rdfs:domain ex:Person ;
+    rdfs:range ex:Organization .
+
+ex:contributesTo a owl:ObjectProperty ;
+    rdfs:domain ex:Person ;
+    rdfs:range ex:Project .
+
+ex:usesTechnology a owl:ObjectProperty ;
+    rdfs:domain ex:Project ;
+    rdfs:range ex:Technology .
+
+ex:name a owl:DatatypeProperty .
+ex:role a owl:DatatypeProperty .
